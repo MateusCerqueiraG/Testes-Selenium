@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Peças</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- AUTH -->
+<div class="container" id="authContainer">
+
+  <div class="logo" id="logo">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginPage">
+    <h2>Login</h2>
+
+    <input id="user" placeholder="Usuário">
+    <input id="password" type="password" placeholder="Senha">
+
+    <button onclick="login()">Entrar</button>
+    <button onclick="showRegister()">Criar conta</button>
+
+    <p id="error"></p>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerPage" class="hidden">
+    <h2>Cadastrar</h2>
+
+    <input id="newUser" placeholder="Usuário">
+    <input id="newPassword" type="password" placeholder="Senha">
+
+    <button onclick="register()">Criar conta</button>
+    <button onclick="showLogin()">Voltar</button>
+
+    <p id="registerMsg"></p>
+  </div>
+
+</div>
+
+<!-- APP -->
+<div class="container hidden" id="appPage">
+
+  <h2>Sistema de Peças</h2>
+
+  <input id="piece" placeholder="Peça">
+  <input id="quantity" type="number" min="1" placeholder="Quantidade">
+
+  <button onclick="createOrder()">Criar pedido</button>
+
+  <button onclick="openOrders()">Ver pedidos</button>
+  <button onclick="backToLogin()">Voltar</button>
+
+</div>
+
+<!-- MODAL -->
+<div id="ordersModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Pedidos</h3>
+    <ul id="orders"></ul>
+    <button onclick="closeOrders()">Fechar</button>
+  </div>
+</div>
+
+<div id="errorModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Aviso</h3>
+    <p id="errorText"></p>
+    <button onclick="closeError()">X</button>
+  </div>
+</div>
+
+<div id="successModal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Sucesso</h3>
+    <p id="successText"></p>
+    <button onclick="closeSuccess()">X</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
